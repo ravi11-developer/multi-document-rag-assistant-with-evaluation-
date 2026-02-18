@@ -6,3 +6,18 @@
 - created .gitignore and progression.md scaffold
 - testing: not run yet (setup only)
 - bugs fixed: none
+
+## 2026-02-15 — Day 2: Document Ingestion System
+- added pdf/txt ingestion pipeline with basic cleanup
+- stored doc_id, page, and source_path metadata per record
+- added jsonl writer for processed output
+- added a small cli wrapper for ingestion
+- testing: ran ingestion on sample txt file, output jsonl created
+- bugs fixed: none
+
+## 2026-02-18 — Day 3: Chunking Strategies
+- implemented fixed-size and overlapping chunking (token-based)
+- added chunk stats logging (min/max/avg + distribution buckets)
+- added chunking cli script for running experiments
+- testing: chunked sample data with 512 size and 10% overlap
+- bugs fixed: none

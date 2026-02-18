@@ -1,0 +1,3 @@
+rag systems combine retrieval with generation.
+vector search finds relevant chunks for a query.
+reranking improves relevance before the final answer.
