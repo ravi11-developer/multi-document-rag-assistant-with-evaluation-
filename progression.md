@@ -21,3 +21,10 @@
 - added chunking cli script for running experiments
 - testing: chunked sample data with 512 size and 10% overlap
 - bugs fixed: none
+
+## 2026-02-21 — Day 4: Embeddings + Vector Database
+- added sentence-transformers embedding step
+- built faiss index creation pipeline
+- stored chunk metadata mapping for index ids
+- testing: built faiss index and metadata for sample chunks
+- bugs fixed: none
