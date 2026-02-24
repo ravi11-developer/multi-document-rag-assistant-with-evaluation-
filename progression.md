@@ -28,3 +28,9 @@
 - stored chunk metadata mapping for index ids
 - testing: built faiss index and metadata for sample chunks
 - bugs fixed: none
+
+## 2026-02-24 — Day 5: Basic Retrieval System
+- added faiss search and query embedding pipeline
+- added cli script to query the index
+- testing: not run yet (needs index + metadata files)
+- bugs fixed: none
