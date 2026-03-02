@@ -32,5 +32,11 @@
 ## 2026-02-24 — Day 5: Basic Retrieval System
 - added faiss search and query embedding pipeline
 - added cli script to query the index
-- testing: not run yet (needs index + metadata files)
+- testing: ran query against sample index, single result returned
+- bugs fixed: none
+
+## 2026-02-27 — Day 6: LLM Response Generation
+- added prompt builder for context-only answers with citations
+- switched generation to gemini api
+- testing: retrieval ok, but gemini model not found for generateContent
 - bugs fixed: none
