@@ -38,5 +38,5 @@
 ## 2026-02-27 — Day 6: LLM Response Generation
 - added prompt builder for context-only answers with citations
 - switched generation to gemini api
-- testing: retrieval ok, but gemini model not found for generateContent
+- testing: gemini generation successful with gemini-flash-latest
 - bugs fixed: none

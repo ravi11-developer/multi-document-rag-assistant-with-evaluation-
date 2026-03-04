@@ -28,10 +28,10 @@
 - expect higher gains from chunking and reranking once the corpus is larger.
 
 ## LLM test (gemini)
-- status: failed (model not found for generateContent)
+- status: pass (gemini-flash-latest)
 - retrieval: ok (index loaded and top-1 returned)
-- generation: not executed due to model error
-- warning: google.generativeai package is deprecated; consider switching to google.genai
+- generation: response returned with source citation
+- warning: hf hub unauthenticated warning is safe for now
 
 ## TODO
 - add more documents to data/raw
