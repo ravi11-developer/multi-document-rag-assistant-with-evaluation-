@@ -40,3 +40,9 @@
 - switched generation to gemini api
 - testing: gemini generation successful with gemini-flash-latest
 - bugs fixed: none
+
+## 2026-03-07 — Day 7: Integration + Testing
+- added end-to-end pipeline script (ingest -> chunk -> embed -> retrieve -> answer)
+- validated pipeline flow on sample data
+- testing: basic run completed (single doc)
+- bugs fixed: none
