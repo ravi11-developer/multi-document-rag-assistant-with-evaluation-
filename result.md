@@ -33,6 +33,14 @@
 - generation: response returned with source citation
 - warning: hf hub unauthenticated warning is safe for now
 
+## End-to-end pipeline run
+- query: "what is reranking in rag"
+- ingest: 1 txt document, 1 record
+- chunking: 1 chunk (avg length 25 tokens)
+- embedding: index + metadata written
+- retrieval: rank 1 result from sample doc
+- answer: "reranking improves the relevance of retrieved chunks" with citation [sample:1]
+
 ## TODO
 - add more documents to data/raw
 - rebuild indexes for 256/512/1024 with 10-20% overlap

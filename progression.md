@@ -44,5 +44,5 @@
 ## 2026-03-07 — Day 7: Integration + Testing
 - added end-to-end pipeline script (ingest -> chunk -> embed -> retrieve -> answer)
 - validated pipeline flow on sample data
-- testing: basic run completed (single doc)
+- testing: full pipeline run completed with gemini response
 - bugs fixed: none
