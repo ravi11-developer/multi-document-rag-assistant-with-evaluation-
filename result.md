@@ -41,6 +41,12 @@
 - retrieval: rank 1 result from sample doc
 - answer: "reranking improves the relevance of retrieved chunks" with citation [sample:1]
 
+## Reranker test
+- query: "what is reranking in rag"
+- initial top-1: sample_1_0 (distance 0.9274)
+- reranked top-1: sample_1_0 (score 5.6987)
+- note: only one chunk available, so no change in ordering
+
 ## TODO
 - add more documents to data/raw
 - rebuild indexes for 256/512/1024 with 10-20% overlap

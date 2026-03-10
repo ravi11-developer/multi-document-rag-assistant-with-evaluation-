@@ -50,5 +50,5 @@
 ## 2026-03-10 — Day 8: Reranking System
 - added cross-encoder reranker for top-n selection
 - added rerank cli (retrieve top-k then rerank to top-n)
-- testing: not run yet (needs more chunks for comparison)
+- testing: ran reranker on sample data; initial and reranked lists matched
 - bugs fixed: none
