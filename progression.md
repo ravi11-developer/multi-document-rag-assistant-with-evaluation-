@@ -46,3 +46,9 @@
 - validated pipeline flow on sample data
 - testing: full pipeline run completed with gemini response
 - bugs fixed: none
+
+## 2026-03-10 — Day 8: Reranking System
+- added cross-encoder reranker for top-n selection
+- added rerank cli (retrieve top-k then rerank to top-n)
+- testing: not run yet (needs more chunks for comparison)
+- bugs fixed: none
