@@ -52,3 +52,9 @@
 - added rerank cli (retrieve top-k then rerank to top-n)
 - testing: ran reranker on sample data; initial and reranked lists matched
 - bugs fixed: none
+
+## 2026-03-13 — Day 9: Query Improvement
+- added gemini-based query rewriting
+- added cli to rewrite queries
+- testing: not run yet (needs gemini api key)
+- bugs fixed: none
