@@ -47,6 +47,11 @@
 - reranked top-1: sample_1_0 (score 5.6987)
 - note: only one chunk available, so no change in ordering
 
+## Query rewrite test
+- original: "what is reranking in rag"
+- rewritten: "Role and mechanism of reranking in Retrieval-Augmented Generation (RAG) systems."
+- note: rewrite is longer and more formal, likely better for retrieval
+
 ## TODO
 - add more documents to data/raw
 - rebuild indexes for 256/512/1024 with 10-20% overlap

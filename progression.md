@@ -56,5 +56,5 @@
 ## 2026-03-13 — Day 9: Query Improvement
 - added gemini-based query rewriting
 - added cli to rewrite queries
-- testing: not run yet (needs gemini api key)
+- testing: rewrite success ("Role and mechanism of reranking in Retrieval-Augmented Generation (RAG) systems.")
 - bugs fixed: none
