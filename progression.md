@@ -58,3 +58,9 @@
 - added cli to rewrite queries
 - testing: rewrite success ("Role and mechanism of reranking in Retrieval-Augmented Generation (RAG) systems.")
 - bugs fixed: none
+
+## 2026-03-16 — Day 10: Evaluation Framework
+- added precision@k and mrr evaluation helpers
+- added eval queries dataset and cli runner
+- testing: ran eval on 2 queries (precision@5=0.2, mrr=1.0)
+- bugs fixed: none

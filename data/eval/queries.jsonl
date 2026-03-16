@@ -1,0 +1,2 @@
+{"query": "what is reranking in rag", "expected_chunk_ids": ["sample_1_0"]}
+{"query": "why use vector search in rag", "expected_chunk_ids": ["sample_1_0"]}
