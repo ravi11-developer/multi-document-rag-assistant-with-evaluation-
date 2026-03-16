@@ -52,6 +52,12 @@
 - rewritten: "Role and mechanism of reranking in Retrieval-Augmented Generation (RAG) systems."
 - note: rewrite is longer and more formal, likely better for retrieval
 
+## Evaluation run
+- queries: 2
+- precision@5: 0.2
+- mrr: 1.0
+- note: single-chunk index makes precision@k low when k > 1
+
 ## TODO
 - add more documents to data/raw
 - rebuild indexes for 256/512/1024 with 10-20% overlap
