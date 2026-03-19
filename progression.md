@@ -64,3 +64,9 @@
 - added eval queries dataset and cli runner
 - testing: ran eval on 2 queries (precision@5=0.2, mrr=1.0)
 - bugs fixed: none
+
+## 2026-03-19 — Day 11: Faithfulness Check
+- added gemini-based faithfulness checker
+- added cli to evaluate answer support against context
+- testing: supported=true on sample answer (gemini json response)
+- bugs fixed: none
