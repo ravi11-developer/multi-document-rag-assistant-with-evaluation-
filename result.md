@@ -58,6 +58,11 @@
 - mrr: 1.0
 - note: single-chunk index makes precision@k low when k > 1
 
+## Faithfulness check
+- answer: "reranking improves the relevance of retrieved chunks"
+- supported: true
+- reason: context explicitly mentions reranking improves relevance
+
 ## TODO
 - add more documents to data/raw
 - rebuild indexes for 256/512/1024 with 10-20% overlap
