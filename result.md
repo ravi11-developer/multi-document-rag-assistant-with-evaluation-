@@ -63,6 +63,11 @@
 - supported: true
 - reason: context explicitly mentions reranking improves relevance
 
+## Logging run
+- query: "what is reranking in rag"
+- answer: "reranking is used to improve relevance of retrieved chunks"
+- log: logs/runs.jsonl written
+
 ## TODO
 - add more documents to data/raw
 - rebuild indexes for 256/512/1024 with 10-20% overlap

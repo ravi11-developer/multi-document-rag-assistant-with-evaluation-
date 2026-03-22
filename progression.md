@@ -74,5 +74,5 @@
 ## 2026-03-22 — Day 12: Logging System
 - added jsonl logging for query, retrieved chunks, answer, and latency
 - integrated logging into answer_query flow
-- testing: not run yet (needs answer run)
+- testing: answer_query run logged to logs/runs.jsonl
 - bugs fixed: none
