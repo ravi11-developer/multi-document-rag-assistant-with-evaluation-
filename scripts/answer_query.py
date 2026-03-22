@@ -1,12 +1,14 @@
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 repo_root = Path(__file__).resolve().parents[1]
 sys.path.append(str(repo_root))
 
 from src.generation import generate_answer
+from src.run_log import log_run
 from src.retriever import run_retrieval
 
 
@@ -36,11 +38,14 @@ def parse_args() -> argparse.Namespace:
         default="sentence-transformers/all-MiniLM-L6-v2",
     )
     parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--log-path", default="logs/runs.jsonl")
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
+
+    start = time.time()
 
     results = run_retrieval(
         query=args.query,
@@ -65,6 +70,15 @@ def main() -> None:
         )
 
     answer = generate_answer(args.query, contexts)
+    latency_ms = int((time.time() - start) * 1000)
+    log_run(
+        query=args.query,
+        retrieved=results,
+        reranked=[],
+        answer=answer,
+        latency_ms=latency_ms,
+        log_path=Path(args.log_path),
+    )
     print("\nanswer\n")
     print(answer)
 

@@ -70,3 +70,9 @@
 - added cli to evaluate answer support against context
 - testing: supported=true on sample answer (gemini json response)
 - bugs fixed: none
+
+## 2026-03-22 — Day 12: Logging System
+- added jsonl logging for query, retrieved chunks, answer, and latency
+- integrated logging into answer_query flow
+- testing: not run yet (needs answer run)
+- bugs fixed: none
