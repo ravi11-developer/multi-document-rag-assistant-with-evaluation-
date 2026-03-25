@@ -76,3 +76,9 @@
 - integrated logging into answer_query flow
 - testing: answer_query run logged to logs/runs.jsonl
 - bugs fixed: none
+
+## 2026-03-25 — Day 13: Failure Analysis
+- added failure classification and summary
+- added cli to analyze logged runs
+- testing: not run yet (needs logs)
+- bugs fixed: none
