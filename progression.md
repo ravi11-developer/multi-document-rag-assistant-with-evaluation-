@@ -80,5 +80,5 @@
 ## 2026-03-25 — Day 13: Failure Analysis
 - added failure classification and summary
 - added cli to analyze logged runs
-- testing: not run yet (needs logs)
+- testing: analyzed logs (ok=1, failures=0)
 - bugs fixed: none
