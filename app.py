@@ -1,0 +1,133 @@
+import json
+from pathlib import Path
+
+import streamlit as st
+
+
+LOG_PATH = Path("logs/runs.jsonl")
+
+
+def load_latest_run() -> dict | None:
+    if not LOG_PATH.exists():
+        return None
+    lines = LOG_PATH.read_text(encoding="utf-8").splitlines()
+    if not lines:
+        return None
+    return json.loads(lines[-1])
+
+
+def apply_styles() -> None:
+    st.markdown(
+        """
+        <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        :root {
+          --bg-1: #f5f2ea;
+          --bg-2: #f0e5d1;
+          --ink: #1c1a17;
+          --muted: #6a6158;
+          --accent: #0f5a5f;
+          --accent-2: #d67a2c;
+          --card: rgba(255, 255, 255, 0.8);
+        }
+
+        html, body, [class*="css"] {
+          font-family: 'Space Grotesk', sans-serif !important;
+          color: var(--ink);
+        }
+
+        .stApp {
+          background: radial-gradient(1200px 600px at 10% 10%, var(--bg-2), transparent),
+                      radial-gradient(1000px 700px at 90% 10%, #efe7f5, transparent),
+                      linear-gradient(180deg, var(--bg-1), #fff8f0);
+        }
+
+        .hero {
+          background: var(--card);
+          border: 1px solid rgba(0,0,0,0.08);
+          border-radius: 16px;
+          padding: 20px 24px;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        .label {
+          font-size: 12px;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: var(--muted);
+        }
+
+        .title {
+          font-size: 28px;
+          font-weight: 700;
+          margin: 6px 0 12px 0;
+        }
+
+        .pill {
+          display: inline-block;
+          padding: 4px 10px;
+          border-radius: 999px;
+          background: #0f5a5f;
+          color: white;
+          font-size: 12px;
+          margin-left: 8px;
+        }
+
+        .answer-box {
+          background: var(--card);
+          border-radius: 12px;
+          padding: 16px;
+          border: 1px solid rgba(0,0,0,0.08);
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+st.set_page_config(page_title="RAG Observability", layout="wide")
+apply_styles()
+
+st.markdown(
+    """
+    <div class="hero">
+      <div class="label">RAG Observability</div>
+      <div class="title">Multi-Doc Assistant <span class="pill">v0.1</span></div>
+      <div>Type a query, inspect the latest answer, and track basic retrieval metadata.</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.write("")
+
+col_left, col_right = st.columns([1.2, 1])
+
+with col_left:
+    query = st.text_input("Query", placeholder="ask a question about your docs")
+    if st.button("Run (manual)"):
+        st.info("Run the backend script first: python scripts/answer_query.py ...")
+
+with col_right:
+    latest = load_latest_run()
+    if latest:
+        st.markdown("**Latest run**")
+        st.json(
+            {
+                "query": latest.get("query"),
+                "latency_ms": latest.get("latency_ms"),
+                "retrieved": len(latest.get("retrieved", [])),
+            }
+        )
+    else:
+        st.markdown("**Latest run**")
+        st.write("No log data yet.")
+
+st.write("")
+
+st.markdown("**Answer**")
+if latest:
+    st.markdown(f"<div class='answer-box'>{latest.get('answer','')}</div>", unsafe_allow_html=True)
+else:
+    st.markdown("<div class='answer-box'>Run the pipeline to see answers here.</div>", unsafe_allow_html=True)
