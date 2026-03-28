@@ -74,6 +74,11 @@
 - retrieval_failure: 0
 - generation_failure: 0
 
+## Streamlit UI
+- page loads with header and query input
+- latest run panel shows query + latency + retrieved count
+- answer box renders latest response text
+
 ## TODO
 - add more documents to data/raw
 - rebuild indexes for 256/512/1024 with 10-20% overlap

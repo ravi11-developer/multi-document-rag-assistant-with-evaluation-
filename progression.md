@@ -86,5 +86,5 @@
 ## 2026-03-28 — Day 15: Streamlit Dashboard Setup
 - added streamlit app shell with query input and latest run view
 - styled layout and answer panel
-- testing: not run yet (needs streamlit run)
+- testing: streamlit ui loads, latest run + answer visible
 - bugs fixed: none
