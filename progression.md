@@ -92,5 +92,5 @@
 ## 2026-03-31 — Day 16: Retrieval Visualization
 - added retrieval details panel to show chunks and similarity scores
 - connected panel to latest run logs
-- testing: not run yet (needs streamlit run)
+- testing: streamlit ui shows retrieval detail list
 - bugs fixed: none

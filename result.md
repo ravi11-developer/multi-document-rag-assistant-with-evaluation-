@@ -79,6 +79,10 @@
 - latest run panel shows query + latency + retrieved count
 - answer box renders latest response text
 
+## Retrieval panel
+- retrieval detail section shows chunk_id and distance
+- verified visible in UI
+
 ## TODO
 - add more documents to data/raw
 - rebuild indexes for 256/512/1024 with 10-20% overlap
