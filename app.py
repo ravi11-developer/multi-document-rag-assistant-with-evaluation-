@@ -15,6 +15,23 @@ def load_latest_run() -> dict | None:
         return None
     return json.loads(lines[-1])
 
+def render_retrieval_panel(run: dict | None) -> None:
+    st.markdown("**Retrieval detail**")
+    if not run:
+        st.write("No retrieval data yet.")
+        return
+
+    retrieved = run.get("retrieved", [])
+    if not retrieved:
+        st.write("No retrieved chunks logged.")
+        return
+
+    for item in retrieved:
+        st.markdown(
+            f"- chunk_id: `{item.get('chunk_id')}` | distance: {item.get('distance')} | "
+            f"doc: {item.get('doc_id')} page: {item.get('page')}"
+        )
+
 
 def apply_styles() -> None:
     st.markdown(
@@ -131,3 +148,6 @@ if latest:
     st.markdown(f"<div class='answer-box'>{latest.get('answer','')}</div>", unsafe_allow_html=True)
 else:
     st.markdown("<div class='answer-box'>Run the pipeline to see answers here.</div>", unsafe_allow_html=True)
+
+st.write("")
+render_retrieval_panel(latest)

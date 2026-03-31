@@ -88,3 +88,9 @@
 - styled layout and answer panel
 - testing: streamlit ui loads, latest run + answer visible
 - bugs fixed: none
+
+## 2026-03-31 — Day 16: Retrieval Visualization
+- added retrieval details panel to show chunks and similarity scores
+- connected panel to latest run logs
+- testing: not run yet (needs streamlit run)
+- bugs fixed: none
