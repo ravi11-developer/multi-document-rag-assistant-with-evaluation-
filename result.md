@@ -83,6 +83,10 @@
 - retrieval detail section shows chunk_id and distance
 - verified visible in UI
 
+## Metrics panel
+- evaluation metrics visible (precision@k, mrr)
+- failure summary visible (ok, retrieval_failure, generation_failure)
+
 ## TODO
 - add more documents to data/raw
 - rebuild indexes for 256/512/1024 with 10-20% overlap

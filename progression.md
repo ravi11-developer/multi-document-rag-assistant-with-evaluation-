@@ -98,5 +98,5 @@
 ## 2026-04-03 — Day 17: Metrics Dashboard
 - added evaluation and failure summary metrics panel
 - connected to eval_results and failure_summary json
-- testing: not run yet (needs streamlit run)
+- testing: streamlit ui shows metrics panel
 - bugs fixed: none
