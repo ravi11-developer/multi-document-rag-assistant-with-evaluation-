@@ -5,6 +5,8 @@ import streamlit as st
 
 
 LOG_PATH = Path("logs/runs.jsonl")
+EVAL_PATH = Path("data/processed/eval_results.json")
+FAILURE_PATH = Path("data/processed/failure_summary.json")
 
 
 def load_latest_run() -> dict | None:
@@ -14,6 +16,12 @@ def load_latest_run() -> dict | None:
     if not lines:
         return None
     return json.loads(lines[-1])
+
+
+def load_json(path: Path) -> dict | None:
+    if not path.exists():
+      return None
+    return json.loads(path.read_text(encoding="utf-8"))
 
 def render_retrieval_panel(run: dict | None) -> None:
     st.markdown("**Retrieval detail**")
@@ -151,3 +159,27 @@ else:
 
 st.write("")
 render_retrieval_panel(latest)
+
+st.write("")
+st.markdown("**Metrics**")
+
+eval_results = load_json(EVAL_PATH)
+failure_results = load_json(FAILURE_PATH)
+
+col_a, col_b = st.columns(2)
+with col_a:
+  st.markdown("**Evaluation**")
+  if eval_results:
+    st.metric("precision@k", eval_results.get("precision_at_k", 0.0))
+    st.metric("mrr", eval_results.get("mrr", 0.0))
+  else:
+    st.write("No evaluation results yet.")
+
+with col_b:
+  st.markdown("**Failure summary**")
+  if failure_results:
+    st.metric("ok", failure_results.get("ok", 0))
+    st.metric("retrieval_failure", failure_results.get("retrieval_failure", 0))
+    st.metric("generation_failure", failure_results.get("generation_failure", 0))
+  else:
+    st.write("No failure summary yet.")

@@ -94,3 +94,9 @@
 - connected panel to latest run logs
 - testing: streamlit ui shows retrieval detail list
 - bugs fixed: none
+
+## 2026-04-03 — Day 17: Metrics Dashboard
+- added evaluation and failure summary metrics panel
+- connected to eval_results and failure_summary json
+- testing: not run yet (needs streamlit run)
+- bugs fixed: none
