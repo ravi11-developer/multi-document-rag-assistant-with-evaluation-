@@ -161,6 +161,19 @@ st.write("")
 render_retrieval_panel(latest)
 
 st.write("")
+st.markdown("**Traceability**")
+if latest:
+  trace = {
+    "query": latest.get("query"),
+    "retrieved": latest.get("retrieved", []),
+    "answer": latest.get("answer"),
+    "latency_ms": latest.get("latency_ms"),
+  }
+  st.json(trace)
+else:
+  st.write("No trace data yet.")
+
+st.write("")
 st.markdown("**Metrics**")
 
 eval_results = load_json(EVAL_PATH)

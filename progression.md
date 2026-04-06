@@ -100,3 +100,9 @@
 - connected to eval_results and failure_summary json
 - testing: streamlit ui shows metrics panel
 - bugs fixed: none
+
+## 2026-04-06 — Day 18: Answer Traceability View
+- added traceability json view for query, retrieval, and answer
+- connected view to latest run logs
+- testing: not run yet (needs streamlit run)
+- bugs fixed: none
