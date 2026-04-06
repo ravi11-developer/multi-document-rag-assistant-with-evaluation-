@@ -104,5 +104,5 @@
 ## 2026-04-06 — Day 18: Answer Traceability View
 - added traceability json view for query, retrieval, and answer
 - connected view to latest run logs
-- testing: not run yet (needs streamlit run)
+- testing: streamlit ui shows traceability json
 - bugs fixed: none

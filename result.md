@@ -87,6 +87,10 @@
 - evaluation metrics visible (precision@k, mrr)
 - failure summary visible (ok, retrieval_failure, generation_failure)
 
+## Traceability view
+- json trace shows query, retrieved chunks, answer, and latency
+- verified visible in UI
+
 ## TODO
 - add more documents to data/raw
 - rebuild indexes for 256/512/1024 with 10-20% overlap
