@@ -91,6 +91,10 @@
 - json trace shows query, retrieved chunks, answer, and latency
 - verified visible in UI
 
+## Failure panel
+- failure cases section visible in UI
+- no failed queries shown (current log has only ok runs)
+
 ## TODO
 - add more documents to data/raw
 - rebuild indexes for 256/512/1024 with 10-20% overlap

@@ -110,5 +110,5 @@
 ## 2026-04-09 — Day 19: Failure Analysis Dashboard
 - added failure cases section in the dashboard
 - connected to log data for failed queries
-- testing: not run yet (needs streamlit run)
+- testing: streamlit ui shows failure cases section
 - bugs fixed: none
