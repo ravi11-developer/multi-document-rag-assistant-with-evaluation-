@@ -196,3 +196,20 @@ with col_b:
     st.metric("generation_failure", failure_results.get("generation_failure", 0))
   else:
     st.write("No failure summary yet.")
+
+st.write("")
+st.markdown("**Failure cases**")
+if failure_results:
+  fail_log = Path("logs/runs.jsonl")
+  runs = []
+  if fail_log.exists():
+    runs = [json.loads(line) for line in fail_log.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+  failed = [run for run in runs if run.get("answer", "").lower().find("do not know") >= 0]
+  if failed:
+    for run in failed:
+      st.write(run.get("query"))
+  else:
+    st.write("No failure cases logged yet.")
+else:
+  st.write("No failure summary yet.")

@@ -106,3 +106,9 @@
 - connected view to latest run logs
 - testing: streamlit ui shows traceability json
 - bugs fixed: none
+
+## 2026-04-09 — Day 19: Failure Analysis Dashboard
+- added failure cases section in the dashboard
+- connected to log data for failed queries
+- testing: not run yet (needs streamlit run)
+- bugs fixed: none
