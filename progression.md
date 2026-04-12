@@ -112,3 +112,9 @@
 - connected to log data for failed queries
 - testing: streamlit ui shows failure cases section
 - bugs fixed: none
+
+## 2026-04-12 — Day 20: UI/UX Improvements
+- added tabs for chat, analytics, and debug views
+- reorganized dashboard layout for readability
+- testing: not run yet (needs streamlit run)
+- bugs fixed: none

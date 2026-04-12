@@ -4,15 +4,15 @@ from pathlib import Path
 import streamlit as st
 
 
-LOG_PATH = Path("logs/runs.jsonl")
-EVAL_PATH = Path("data/processed/eval_results.json")
-FAILURE_PATH = Path("data/processed/failure_summary.json")
+log_path = Path("logs/runs.jsonl")
+eval_path = Path("data/processed/eval_results.json")
+failure_path = Path("data/processed/failure_summary.json")
 
 
 def load_latest_run() -> dict | None:
-    if not LOG_PATH.exists():
+    if not log_path.exists():
         return None
-    lines = LOG_PATH.read_text(encoding="utf-8").splitlines()
+    lines = log_path.read_text(encoding="utf-8").splitlines()
     if not lines:
         return None
     return json.loads(lines[-1])
@@ -20,8 +20,19 @@ def load_latest_run() -> dict | None:
 
 def load_json(path: Path) -> dict | None:
     if not path.exists():
-      return None
+                return None
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_runs() -> list[dict]:
+    if not log_path.exists():
+        return []
+    return [
+        json.loads(line)
+        for line in log_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+
 
 def render_retrieval_panel(run: dict | None) -> None:
     st.markdown("**Retrieval detail**")
@@ -125,91 +136,96 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.write("")
+latest = load_latest_run()
+eval_results = load_json(eval_path)
+failure_results = load_json(failure_path)
+runs = load_runs()
 
-col_left, col_right = st.columns([1.2, 1])
+tab_chat, tab_analytics, tab_debug = st.tabs(["Chat", "Analytics", "Debug"])
 
-with col_left:
-    query = st.text_input("Query", placeholder="ask a question about your docs")
-    if st.button("Run (manual)"):
-        st.info("Run the backend script first: python scripts/answer_query.py ...")
+with tab_chat:
+    col_left, col_right = st.columns([1.2, 1])
 
-with col_right:
-    latest = load_latest_run()
+    with col_left:
+        query = st.text_input("Query", placeholder="ask a question about your docs")
+        if st.button("Run (manual)"):
+            st.info("Run the backend script first: python scripts/answer_query.py ...")
+
+    with col_right:
+        if latest:
+            st.markdown("**Latest run**")
+            st.json(
+                {
+                    "query": latest.get("query"),
+                    "latency_ms": latest.get("latency_ms"),
+                    "retrieved": len(latest.get("retrieved", [])),
+                }
+            )
+        else:
+            st.markdown("**Latest run**")
+            st.write("No log data yet.")
+
+    st.write("")
+
+    st.markdown("**Answer**")
     if latest:
-        st.markdown("**Latest run**")
-        st.json(
-            {
-                "query": latest.get("query"),
-                "latency_ms": latest.get("latency_ms"),
-                "retrieved": len(latest.get("retrieved", [])),
-            }
+        st.markdown(
+            f"<div class='answer-box'>{latest.get('answer','')}</div>",
+            unsafe_allow_html=True,
         )
     else:
-        st.markdown("**Latest run**")
-        st.write("No log data yet.")
+        st.markdown(
+            "<div class='answer-box'>Run the pipeline to see answers here.</div>",
+            unsafe_allow_html=True,
+        )
 
-st.write("")
+    st.write("")
+    render_retrieval_panel(latest)
 
-st.markdown("**Answer**")
-if latest:
-    st.markdown(f"<div class='answer-box'>{latest.get('answer','')}</div>", unsafe_allow_html=True)
-else:
-    st.markdown("<div class='answer-box'>Run the pipeline to see answers here.</div>", unsafe_allow_html=True)
+with tab_analytics:
+    st.markdown("**Metrics**")
 
-st.write("")
-render_retrieval_panel(latest)
+    col_a, col_b = st.columns(2)
+    with col_a:
+        st.markdown("**Evaluation**")
+        if eval_results:
+            st.metric("precision@k", eval_results.get("precision_at_k", 0.0))
+            st.metric("mrr", eval_results.get("mrr", 0.0))
+        else:
+            st.write("No evaluation results yet.")
 
-st.write("")
-st.markdown("**Traceability**")
-if latest:
-  trace = {
-    "query": latest.get("query"),
-    "retrieved": latest.get("retrieved", []),
-    "answer": latest.get("answer"),
-    "latency_ms": latest.get("latency_ms"),
-  }
-  st.json(trace)
-else:
-  st.write("No trace data yet.")
+    with col_b:
+        st.markdown("**Failure summary**")
+        if failure_results:
+            st.metric("ok", failure_results.get("ok", 0))
+            st.metric("retrieval_failure", failure_results.get("retrieval_failure", 0))
+            st.metric("generation_failure", failure_results.get("generation_failure", 0))
+        else:
+            st.write("No failure summary yet.")
 
-st.write("")
-st.markdown("**Metrics**")
+with tab_debug:
+    st.markdown("**Traceability**")
+    if latest:
+        trace = {
+            "query": latest.get("query"),
+            "retrieved": latest.get("retrieved", []),
+            "answer": latest.get("answer"),
+            "latency_ms": latest.get("latency_ms"),
+        }
+        st.json(trace)
+    else:
+        st.write("No trace data yet.")
 
-eval_results = load_json(EVAL_PATH)
-failure_results = load_json(FAILURE_PATH)
-
-col_a, col_b = st.columns(2)
-with col_a:
-  st.markdown("**Evaluation**")
-  if eval_results:
-    st.metric("precision@k", eval_results.get("precision_at_k", 0.0))
-    st.metric("mrr", eval_results.get("mrr", 0.0))
-  else:
-    st.write("No evaluation results yet.")
-
-with col_b:
-  st.markdown("**Failure summary**")
-  if failure_results:
-    st.metric("ok", failure_results.get("ok", 0))
-    st.metric("retrieval_failure", failure_results.get("retrieval_failure", 0))
-    st.metric("generation_failure", failure_results.get("generation_failure", 0))
-  else:
-    st.write("No failure summary yet.")
-
-st.write("")
-st.markdown("**Failure cases**")
-if failure_results:
-  fail_log = Path("logs/runs.jsonl")
-  runs = []
-  if fail_log.exists():
-    runs = [json.loads(line) for line in fail_log.read_text(encoding="utf-8").splitlines() if line.strip()]
-
-  failed = [run for run in runs if run.get("answer", "").lower().find("do not know") >= 0]
-  if failed:
-    for run in failed:
-      st.write(run.get("query"))
-  else:
-    st.write("No failure cases logged yet.")
-else:
-  st.write("No failure summary yet.")
+    st.write("")
+    st.markdown("**Failure cases**")
+    if failure_results:
+        failed = [
+            run for run in runs if run.get("answer", "").lower().find("do not know") >= 0
+        ]
+        if failed:
+            for run in failed:
+                st.write(run.get("query"))
+        else:
+            st.write("No failure cases logged yet.")
+    else:
+        st.write("No failure summary yet.")
