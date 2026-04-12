@@ -95,6 +95,10 @@
 - failure cases section visible in UI
 - no failed queries shown (current log has only ok runs)
 
+## Tabbed UI
+- chat, analytics, debug tabs visible
+- chat tab renders latest run and answer
+
 ## TODO
 - add more documents to data/raw
 - rebuild indexes for 256/512/1024 with 10-20% overlap
