@@ -99,6 +99,12 @@
 - chat, analytics, debug tabs visible
 - chat tab renders latest run and answer
 
+## Final checklist
+- answer_query: response returned with citation
+- evaluation: precision@5=0.2, mrr=1.0 (2 queries)
+- failure analysis: ok=2, failures=0
+- streamlit: app served on http://localhost:8501
+
 ## TODO
 - add more documents to data/raw
 - rebuild indexes for 256/512/1024 with 10-20% overlap

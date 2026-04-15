@@ -121,5 +121,5 @@
 
 ## 2026-04-15 — Day 21: Final Testing + Deployment Prep
 - updated README with run instructions and env vars
-- testing: not run yet (final checklist pending)
+- testing: final checklist completed (answer, eval, failure analysis, ui)
 - bugs fixed: none
