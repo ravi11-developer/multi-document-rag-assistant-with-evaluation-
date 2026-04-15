@@ -118,3 +118,8 @@
 - reorganized dashboard layout for readability
 - testing: streamlit ui loads with tabs
 - bugs fixed: none
+
+## 2026-04-15 — Day 21: Final Testing + Deployment Prep
+- updated README with run instructions and env vars
+- testing: not run yet (final checklist pending)
+- bugs fixed: none

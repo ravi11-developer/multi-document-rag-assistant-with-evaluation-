@@ -27,6 +27,17 @@ A practical, end-to-end RAG assistant with reranking and an observability dashbo
 ## Setup
 - conda + pip install (see day 1 notes in progression.md)
 
+## Run
+- ingest: python scripts/ingest_docs.py --raw-dir data/raw --output data/processed/ingested.jsonl
+- chunk: python scripts/chunk_docs.py --input data/processed/ingested.jsonl --output data/processed/chunks_512_10.jsonl --chunk-size 512 --overlap 0.1
+- index: python scripts/build_index.py --model sentence-transformers/all-MiniLM-L6-v2
+- answer: python scripts/answer_query.py --query "what is reranking in rag" --top-k 3
+- dashboard: streamlit run app.py
+
+## Environment
+- GEMINI_API_KEY: required for generation and query rewrite
+- GEMINI_MODEL: optional, defaults to gemini-flash-latest
+
 ## Notes
 - keep code simple and readable
 - prefer prints and TODOs while iterating
